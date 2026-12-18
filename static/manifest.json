@@ -1,6 +1,6 @@
 {
-    "name": "Todo!",
-    "short_name": "Todo!",
+    "name": "GetErDone!",
+    "short_name": "GetErDone!",
     "start_url": "/",
     "display": "standalone",
     "theme_color": "#1d4f4b",

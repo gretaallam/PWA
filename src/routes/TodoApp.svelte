@@ -3,6 +3,7 @@
 
     let todoItem = $state('');
     let todoList = $state([]);
+    let deadline = $state('');
     let storedList;
 
     onMount(() => {
@@ -27,11 +28,13 @@
         //adding todoItem to todoList
         todoList = [...todoList, {
             text: todoItem,
+            due: deadline,
             done: false
         }];
 
         //clearing value of todoItem
         todoItem = '';
+        deadline = '';
         saveList();
     }
     //$inspect(todoList);
@@ -39,6 +42,14 @@
         todoList.splice(index,1);
         saveList();
     }
+    let sortList = $derived(
+    [...todoList].sort((a, b) => {
+        if (!a.due) return 1;
+        if (!b.due) return -1;
+
+        return new Date(a.due) - new Date(b.due);
+    })
+);
 
 </script>
 
@@ -57,25 +68,30 @@
 </header>
 
 <form onsubmit={addItem}>
-    <input type="text" name="todo-item" id="todo-item" bind:value={todoItem} placeholder="Add to yer list here"/>
+    <div class="taskInput">
+        <input type="text" name="todo-item" id="todo-item" bind:value={todoItem} placeholder="Add to yer list here"/>
+        <input type="date" name="todoDeadline" id="todoDeadline" bind:value={deadline}/>
+    </div>
     <button type="submit" class="add-button">+ Add to the list</button>
 </form>
 
 <section class="todo-list">
-    <h2>To-Dos:</h2>
-
+    <div class="headers">
+        <h2>To-Dos:</h2>
+        <h2 class="dueH2">Due:</h2>
+    </div>
     {#if todoList.length === 0}
     <p class="empty">There are no To-Dos for Today.</p>
     {:else}
     <ul>
-        {#each todoList as item, index}
+        {#each sortList as item, index}
         <li>
             <label class="task">
             <input type="checkbox" bind:checked={item.done} onchange={saveList}/>
             <span class:done={item.done}>{item.text}</span>
             </label>
-
-            <button type="button" class="remove-button" onclick={() => removeItem(index)} aria-label="Remove task" title="Remove task">✕</button>
+            <span class="deadline" class:done={item.done}>{item.due || 'No deadline'}</span>
+            <button type="button" class="remove-button" onclick={() => removeItem(todoList.indexOf(item))} aria-label="Remove task" title="Remove task">✕</button>
         </li>
         {/each}
     </ul>
