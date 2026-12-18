@@ -272,4 +272,10 @@ li {
     .eyebrow {
         font-size: 0.09em;
     }
+    form {
+        margin-bottom: 1.5em;
+    }
+    header {
+        margin-bottom: .5em;
+    }
 }
