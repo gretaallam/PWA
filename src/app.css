@@ -104,12 +104,7 @@ form {
     cursor: pointer;
     width: 2em;
     height: 2em;
-}
-
-input[type="date"] {
-    appearance: auto;
-    -webkit-appearance: auto;
-    color-scheme: light;
+    border:0.2em solid #a18d77;
 }
 
 button {
