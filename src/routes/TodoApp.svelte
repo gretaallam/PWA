@@ -42,12 +42,14 @@
         todoList.splice(index,1);
         saveList();
     }
+
+    // the google ai overview helped me finalize this list sorter
     let sortList = $derived(
     [...todoList].sort((a, b) => {
         if (!a.due) return 1;
-        if (!b.due) return -1;
+        if (!b.due) return -1; // pushes the ones with no date to the end
 
-        return new Date(a.due) - new Date(b.due);
+        return new Date(a.due) - new Date(b.due); // pushes the earlier dates first
     })
 );
 
@@ -70,6 +72,8 @@
 <form onsubmit={addItem}>
     <div class="taskInput">
         <input type="text" name="todo-item" id="todo-item" bind:value={todoItem} placeholder="Add to yer list here"/>
+
+        <!--googled if this feature existed and the google ai overview let me know about this feature-->
         <input type="date" name="todoDeadline" id="todoDeadline" bind:value={deadline}/>
     </div>
     <button type="submit" class="add-button">+ Add to the list</button>

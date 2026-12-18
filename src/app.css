@@ -278,4 +278,7 @@ li {
     header {
         margin-bottom: .5em;
     }
+    body {
+        padding: 1.5em .01em;
+    }
 }
