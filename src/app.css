@@ -104,6 +104,9 @@ form {
     cursor: pointer;
     width: 2em;
     height: 2em;
+    appearance: auto;
+    -webkit-appearance: auto;
+    color-scheme: light;
 }
 
 button {
